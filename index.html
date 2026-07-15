@@ -146,3 +146,33 @@ evite clicar em links desconhecidos e utilize autenticação em dois fatores sem
 
 </body>
 </html>
+<div style="margin-top:30px; text-align:center;">
+    <button id="curtir" style="
+        background:#007bff;
+        color:white;
+        border:none;
+        padding:10px 20px;
+        border-radius:8px;
+        cursor:pointer;
+        font-size:16px;">
+        ❤️ Curtir
+    </button>
+
+    <p>Curtidas: <span id="contador">0</span></p>
+</div>
+
+<script>
+let curtidas = localStorage.getItem("curtidasBlog");
+
+if (curtidas === null) {
+    curtidas = 0;
+}
+
+document.getElementById("contador").textContent = curtidas;
+
+document.getElementById("curtir").addEventListener("click", function () {
+    curtidas++;
+    localStorage.setItem("curtidasBlog", curtidas);
+    document.getElementById("contador").textContent = curtidas;
+});
+</script>
